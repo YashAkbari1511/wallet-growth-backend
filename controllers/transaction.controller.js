@@ -1,4 +1,4 @@
-const Income = require('../models/Income');
+const Transaction = require('../models/Transaction');
 
 module.exports = {
   getAll: async (req, res) => {
@@ -8,12 +8,12 @@ module.exports = {
       if (search) {
         query = {
           $or: [
-            { title: { $regex: search, $options: 'i' } },
+            { type: { $regex: search, $options: 'i' } },
             { notes: { $regex: search, $options: 'i' } }
           ]
         };
       }
-      const items = await Income.find(query).sort({ _id: -1 });
+      const items = await Transaction.find(query).sort({ _id: -1 });
       res.json(items);
     } catch (error) {
       res.status(500).json({ error: error.message });
@@ -21,7 +21,7 @@ module.exports = {
   },
   getOne: async (req, res) => {
     try {
-      const item = await Income.findById(req.params.id);
+      const item = await Transaction.findById(req.params.id);
       if (!item) return res.status(404).json({ error: 'Not found' });
       res.json(item);
     } catch (error) {
@@ -30,7 +30,7 @@ module.exports = {
   },
   create: async (req, res) => {
     try {
-      const item = new Income(req.body);
+      const item = new Transaction(req.body);
       const savedItem = await item.save();
       res.status(201).json(savedItem);
     } catch (error) {
@@ -39,7 +39,7 @@ module.exports = {
   },
   update: async (req, res) => {
     try {
-      const updatedItem = await Income.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+      const updatedItem = await Transaction.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after', runValidators: true });
       if (!updatedItem) return res.status(404).json({ error: 'Not found' });
       res.json(updatedItem);
     } catch (error) {
@@ -48,7 +48,7 @@ module.exports = {
   },
   remove: async (req, res) => {
     try {
-      const deletedItem = await Income.findByIdAndDelete(req.params.id);
+      const deletedItem = await Transaction.findByIdAndDelete(req.params.id);
       if (!deletedItem) return res.status(404).json({ error: 'Not found' });
       res.json({ message: 'Deleted successfully' });
     } catch (error) {

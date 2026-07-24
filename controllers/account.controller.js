@@ -1,4 +1,4 @@
-const Bank = require('../models/Bank');
+const Account = require('../models/Account');
 
 module.exports = {
   getAll: async (req, res) => {
@@ -8,7 +8,7 @@ module.exports = {
       if (search) {
         query = { name: { $regex: search, $options: 'i' } };
       }
-      const items = await Bank.find(query).sort({ _id: -1 });
+      const items = await Account.find(query).sort({ _id: -1 });
       res.json(items);
     } catch (error) {
       res.status(500).json({ error: error.message });
@@ -16,7 +16,7 @@ module.exports = {
   },
   getOne: async (req, res) => {
     try {
-      const item = await Bank.findById(req.params.id);
+      const item = await Account.findById(req.params.id);
       if (!item) return res.status(404).json({ error: 'Not found' });
       res.json(item);
     } catch (error) {
@@ -25,7 +25,7 @@ module.exports = {
   },
   create: async (req, res) => {
     try {
-      const item = new Bank(req.body);
+      const item = new Account(req.body);
       const savedItem = await item.save();
       res.status(201).json(savedItem);
     } catch (error) {
@@ -34,7 +34,7 @@ module.exports = {
   },
   update: async (req, res) => {
     try {
-      const updatedItem = await Bank.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+      const updatedItem = await Account.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after', runValidators: true });
       if (!updatedItem) return res.status(404).json({ error: 'Not found' });
       res.json(updatedItem);
     } catch (error) {
@@ -43,7 +43,7 @@ module.exports = {
   },
   remove: async (req, res) => {
     try {
-      const deletedItem = await Bank.findByIdAndDelete(req.params.id);
+      const deletedItem = await Account.findByIdAndDelete(req.params.id);
       if (!deletedItem) return res.status(404).json({ error: 'Not found' });
       res.json({ message: 'Deleted successfully' });
     } catch (error) {

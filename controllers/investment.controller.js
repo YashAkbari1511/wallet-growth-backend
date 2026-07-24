@@ -34,7 +34,7 @@ module.exports = {
   },
   update: async (req, res) => {
     try {
-      const updatedItem = await Investment.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+      const updatedItem = await Investment.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after', runValidators: true });
       if (!updatedItem) return res.status(404).json({ error: 'Not found' });
       res.json(updatedItem);
     } catch (error) {

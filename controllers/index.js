@@ -1,17 +1,15 @@
-const incomeController = require('./income.controller');
+const transactionController = require('./transaction.controller');
 const investmentController = require('./investment.controller');
 const goalController = require('./goal.controller');
-const bankController = require('./bank.controller');
+const accountController = require('./account.controller');
 const emiController = require('./emi.controller');
-const dashboardController = require('./dashboard.controller');
 const taxController = require('./tax.controller');
 
 module.exports = {
-  incomeController,
+  transactionController,
   investmentController,
   goalController,
-  bankController,
+  accountController,
   emiController,
-  dashboardController,
   taxController
 };

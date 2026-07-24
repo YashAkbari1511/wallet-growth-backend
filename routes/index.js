@@ -1,11 +1,10 @@
 const express = require('express');
 const { 
-  incomeController, 
+  transactionController, 
   investmentController, 
   goalController, 
-  bankController, 
+  accountController, 
   emiController,
-  dashboardController,
   taxController
 } = require('../controllers');
 
@@ -19,13 +18,11 @@ const registerCrudRoutes = (path, controller) => {
   router.delete(`${path}/:id`, controller.remove);
 };
 
-registerCrudRoutes('/incomes', incomeController);
+registerCrudRoutes('/transactions', transactionController);
 registerCrudRoutes('/investments', investmentController);
 registerCrudRoutes('/goals', goalController);
-registerCrudRoutes('/banks', bankController);
+registerCrudRoutes('/accounts', accountController);
 registerCrudRoutes('/emis', emiController);
 registerCrudRoutes('/taxes', taxController);
-
-router.get('/dashboard', dashboardController.getDashboardSummary);
 
 module.exports = router;

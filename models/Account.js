@@ -1,11 +1,11 @@
 const mongoose = require('mongoose');
 
-const bankSchema = new mongoose.Schema({
+const accountSchema = new mongoose.Schema({
   name: { type: String, required: true },
-  amount: { type: Number, required: true }
+  amount: { type: Number, required: true, default: 0 }
 }, { timestamps: true });
 
-bankSchema.set('toJSON', {
+accountSchema.set('toJSON', {
   transform: (document, returnedObject) => {
     returnedObject.id = returnedObject._id.toString();
     delete returnedObject._id;
@@ -13,4 +13,4 @@ bankSchema.set('toJSON', {
   }
 });
 
-module.exports = mongoose.model('Bank', bankSchema);
+module.exports = mongoose.model('Account', accountSchema);
